@@ -1,0 +1,95 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор предсказаний</title>
+    <style>
+        body {
+            font-family: Futura, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+	    background: #9998ff;
+            background-image: url("ff.jpg");
+            color: #7799ff;
+            margin: 0;
+      	    min-height: 100vh;           /* чтобы фон был на всю высоту даже при малом контенте */
+            background-image: url("ff.jpg");  /* путь к картинке */
+            background-size: cover;      /* картинка заполнит блок, не искажаясь */
+            background-position: center; /* центрирование */
+            background-repeat: no-repeat;/* без повторений */
+            background-attachment: fixed;/* опционально: фон «прилипает» при прокрутке */
+            color: #fff;                 /* цвет текста, чтобы читался на фоне */
+        }
+        .container {
+            text-align: center;
+            max-width: 500px;
+            padding: 20px;
+            color: #9998ff;
+            .highlight-line {
+            color: #fff;
+           
+         
+        }
+        #prediction {
+            font-size: 1.4em;
+            min-height: 90px;
+            margin: 25px 0;
+            padding: 20px;
+            color: #000000;
+            border: 2px solid #9998ff;
+            border-radius: 12px;
+            background: #9998ff;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            background: #9998ff;
+            color: #000000;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔮 Ваше предсказание</h1>
+        <div id="prediction">Нажмите кнопку, чтобы узнать судьбу…</div>
+        <button id="generateBtn">Получить предсказание</button>
+    </div>
+
+    <script>
+        // 1. Массив с предсказаниями — легко расширять
+        const predictions = [
+            "Не бойтесь начинать сначала: иногда именно так начинается лучший путь.",
+            "Смелость однажды окажется важнее идеального плана.",
+"Некоторые двери открываются, когда перестаёшь стучать в закрытые.",
+"У каждого своя скорость. Сравнивать не с кем.",
+"Самое важное решение года может оказаться предельно простым.",
+"Не откладывайте радость: у счастья нет удобного расписания.",
+"Возможность заметит тот, кто смотрит по сторонам.",
+"Иногда лучший поворот начинается со слова «нет».",
+"Шаг, на который вы не решались, удивит вас вашей же силой.",
+"Перемены начинаются с тихого решения заботиться о себе.",
+"Цените маленькие шаги, а не только большие победы.",
+"Будущее не обязано повторять прошлое. Маршрут всегда можно выбрать заново.",
+        ];
+
+        // 2. Функция выбора случайного предсказания
+        function getRandomPrediction() {
+            const index = Math.floor(Math.random() * predictions.length);
+            return predictions[index];
+        }
+
+        // 3. Вывод на страницу по клику
+        document.getElementById('generateBtn').addEventListener('click', () => {
+            const box = document.getElementById('prediction');
+            box.textContent = getRandomPrediction();
+        });
+    </script>
+</body>
+</html>
